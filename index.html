@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070d" />
+  <meta name="description" content="SK GRAPHIC by Sarfaraz Khan — Professional Graphic Designing Services. Creative Designs. Professional Identity. Powerful Branding." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SK GRAPHIC" />
+  <title>SK GRAPHIC – SARFARAZ KHAN | Ultimate 3D Graphic Design Platform</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS (compiled, inlined for offline use) -->
+  <!-- Font Awesome Icons -->
+  <!-- Font Awesome (inlined) -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-grid antialiased selection:bg-blue-500/30 selection:text-white">
+
+  <!-- 3D Loading Screen -->
+  <div id="loader-screen" aria-label="Loading SK GRAPHIC">
+    <div class="loader-cube-scene">
+      <div class="loader-cube">
+        <span>SK</span><span>3D</span><span>SK</span><span>HD</span><span>SK</span><span>UI</span>
+      </div>
+    </div>
+    <div class="text-center">
+      <h2 class="text-2xl font-black tracking-widest grad-text">SK GRAPHIC</h2>
+      <p class="text-xs text-slate-400 tracking-[0.25em] uppercase mt-1">Sarfaraz Khan Studio</p>
+    </div>
+  </div>
+
+  <!-- ==================== 3D SIGN IN / SIGN UP ENTRY GATE ==================== -->
+  <div id="sk-3d-auth-gate" aria-label="Sign in or Sign up">
+    <div class="sk-auth-phone-card">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-black text-xs">SK</span>
+          <span class="text-xs font-bold tracking-widest uppercase text-emerald-200/80">SK GRAPHIC</span>
+        </div>
+        <button type="button" onclick="enterPlatform3D()" class="text-[11px] text-emerald-300/80 hover:text-white underline underline-offset-4">Skip</button>
+      </div>
+
+      <!-- Sign in / Sign up Tabs -->
+      <div class="flex items-baseline gap-3 mb-1">
+        <button type="button" id="gate-tab-signin" onclick="switchGateTab('signin')" class="text-2xl font-black text-white transition">Sign in</button>
+        <span class="text-emerald-500/50 text-lg">/</span>
+        <button type="button" id="gate-tab-signup" onclick="switchGateTab('signup')" class="text-lg font-bold text-emerald-200/45 hover:text-emerald-200/80 transition">Sign up</button>
+      </div>
+      <p id="gate-subtitle" class="text-xs text-emerald-100/60 mb-5">Fill the form to sign in to your account</p>
+
+      <!-- SIGN IN FORM -->
+      <form id="gate-signin-form" onsubmit="handleGateSignIn(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-semibold text-emerald-200/80 mb-1 ml-2">Email or Mobile</label>
+          <input type="text" id="gate-in-id" required class="sk-auth-input" placeholder="Enter your email or phone" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-emerald-200/80 mb-1 ml-2">Password</label>
+          <input type="password" id="gate-in-pwd" required class="sk-auth-input" placeholder="Enter your password" />
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-emerald-100/75 px-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="gate-remember" checked class="accent-emerald-500" />
+            <span>Remember me</span>
+          </label>
+          <button type="button" onclick="enterPlatform3D('forgot-password')" class="text-emerald-300 hover:underline">Forgot password?</button>
+        </div>
+        <div id="gate-in-error" class="hidden text-[11px] text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2"></div>
+        <button type="submit" class="sk-auth-glow-btn">Sign in</button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="gate-signup-form" onsubmit="handleGateSignUp(event)" class="hidden space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-emerald-200/80 mb-1 ml-2">Full Name</label>
+          <input type="text" id="gate-up-name" required class="sk-auth-input" placeholder="e.g. Ali Raza" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-emerald-200/80 mb-1 ml-2">Mobile / WhatsApp</label>
+          <input type="tel" id="gate-up-phone" required class="sk-auth-input" placeholder="03xx-xxxxxxx" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-emerald-200/80 mb-1 ml-2">Create Password</label>
+          <input type="password" id="gate-up-pwd" required minlength="6" class="sk-auth-input" placeholder="Min 6 characters" />
+        </div>
+        <button type="submit" class="sk-auth-glow-btn">Sign up &amp; Get OTP</button>
+      </form>
+
+      <!-- GOOGLE ACCOUNT CHOOSER -->
+      <div id="gate-google-section" class="hidden space-y-3 mt-2">
+        <button type="button" onclick="chooseGateGoogle(0)" class="w-full text-left p-3 rounded-2xl bg-white/5 border border-emerald-400/30 hover:bg-emerald-500/15 transition flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#4285F4]"><i class="fa-brands fa-google"></i></span>
+          <span class="min-w-0">
+            <span class="block text-xs font-bold text-white">SK GRAPHIC Official</span>
+            <span class="block text-[11px] text-emerald-200/80 truncate">skgraphicofficial09@gmail.com</span>
+          </span>
+        </button>
+        <button type="button" onclick="chooseGateGoogle(1)" class="w-full text-left p-3 rounded-2xl bg-white/5 border border-emerald-400/30 hover:bg-emerald-500/15 transition flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-emerald-500/30 flex items-center justify-center text-emerald-100"><i class="fa-solid fa-headset"></i></span>
+          <span class="min-w-0">
+            <span class="block text-xs font-bold text-white">Support Team</span>
+            <span class="block text-[11px] text-emerald-200/80 truncate">skgraphicofficialsupportteam09@gmail.com</span>
+          </span>
+        </button>
+        <div class="text-center pt-1">
+          <button type="button" onclick="switchGateTab('signin')" class="text-[11px] text-emerald-200/80 hover:text-white">Back</button>
+        </div>
+      </div>
+
+      <!-- OTP VERIFICATION STEP (For both Sign in & Sign up) -->
+      <div id="gate-otp-section" class="hidden space-y-3.5 mt-2">
+        <div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-100 text-[11px] leading-relaxed">
+          <strong class="text-emerald-300">OTP Request Sent!</strong> WhatsApp par owner Sarfaraz Khan (+923458171138) se OTP lein aur neeche enter kar ke confirm karein.
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-emerald-200/80 mb-1 ml-2">Enter OTP Code</label>
+          <input type="text" id="gate-otp-input" class="sk-auth-input text-center tracking-widest font-bold" placeholder="Enter OTP code" />
+        </div>
+        <div id="gate-otp-error" class="hidden text-[11px] text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2"></div>
+        <button type="button" onclick="confirmGateOTP()" class="sk-auth-glow-btn">Confirm OTP &amp; Enter</button>
+        <div class="flex items-center justify-between text-[11px] text-emerald-200/80 px-1 pt-1">
+          <button type="button" onclick="resendGateOTP()" class="hover:text-white underline underline-offset-2">Resend WhatsApp</button>
+          <button type="button" onclick="cancelGateOTP()" class="hover:text-white">Back</button>
+        </div>
+      </div>
+
+
+      <!-- Social Icons Row (matches screenshot visual) -->
+      <div class="mt-6 pt-4 border-t border-emerald-400/15 space-y-2.5">
+        <div class="flex items-center justify-center gap-4">
+          <button type="button" onclick="openWhatsApp('Assalam o Alaikum SK GRAPHIC!')" class="sk-auth-social-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp text-base"></i></button>
+          <button type="button" onclick="openGoogleChooser()" class="sk-auth-social-btn" title="Google: skgraphicofficial09@gmail.com"><i class="fa-brands fa-google text-sm"></i></button>
+          <button type="button" onclick="openGoogleChooser()" class="sk-auth-social-btn" title="Support Team: skgraphicofficialsupportteam09@gmail.com"><i class="fa-solid fa-headset text-sm"></i></button>
+          <button type="button" onclick="enterPlatform3D('admin-login')" class="sk-auth-social-btn" title="Owner Admin"><i class="fa-solid fa-shield-halved text-sm"></i></button>
+        </div>
+        <div class="text-[10px] text-emerald-100/75 text-center leading-relaxed space-y-0.5">
+          <div><strong class="text-emerald-300">Google:</strong> <span class="select-all">skgraphicofficial09@gmail.com</span></div>
+          <div><strong class="text-emerald-300">Support Team:</strong> <span class="select-all">skgraphicofficialsupportteam09@gmail.com</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-indigo-400/20" style="background:#07070d;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#5ce1e6] via-[#4f8cff] to-[#9b5cff] flex items-center justify-center font-black text-white shadow-lg shadow-blue-500/30 group-hover:scale-105 transition">SK</div>
+        <div class="leading-tight">
+          <div class="font-black text-base tracking-wide grad-text">SK GRAPHIC</div>
+          <div class="text-[10px] text-slate-400 tracking-widest uppercase">Sarfaraz Khan</div>
+        </div>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-300">
+        <button onclick="navigate('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Home</button>
+        <button onclick="navigate('services')" data-nav="services" class="nav-link px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Services</button>
+        <button onclick="navigate('portfolio')" data-nav="portfolio" class="nav-link px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Portfolio</button>
+        <button onclick="navigate('about')" data-nav="about" class="nav-link px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">About & Contact</button>
+        <button onclick="navigate('cart')" data-nav="cart" class="nav-link px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-cart-shopping mr-1.5"></i>Cart</button>
+        <button onclick="navigate('payment-verify')" data-nav="payment-verify" class="nav-link px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-robot mr-1.5"></i>Payment</button>
+        <button onclick="navigate('booking')" data-nav="booking" class="nav-link px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-calendar-check mr-1.5"></i>Booking</button>
+        <button onclick="navigate('customer-dashboard')" data-nav="customer-dashboard" id="nav-dashboard-btn" class="hidden nav-link px-3 py-2 rounded-lg text-cyan-300 hover:bg-cyan-500/10 transition">Dashboard</button>
+        <button onclick="navigate('admin-dashboard')" data-nav="admin-dashboard" id="nav-admin-btn" class="hidden nav-link px-3 py-2 rounded-lg text-purple-300 hover:bg-purple-500/10 transition">Admin</button>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2">
+        <button id="header-login-btn" onclick="navigate('login')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-indigo-400/30 hover:bg-white/10 transition">Login</button>
+        <button id="header-register-btn" onclick="navigate('register')" class="px-4 py-2 rounded-xl text-xs font-bold btn-3d">Create Account</button>
+        <button id="header-admin-login-btn" onclick="navigate('admin-login')" class="px-2.5 py-2 rounded-xl text-xs text-slate-400 hover:text-purple-300 transition" title="Owner Admin Login">
+          <i class="fa-solid fa-shield-halved"></i>
+        </button>
+        <button id="header-logout-btn" onclick="logoutCurrentUser()" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/30 hover:bg-rose-500/30 transition">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i>Logout
+        </button>
+      </div>
+
+      <button onclick="toggleMobileDrawer()" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-xl border border-indigo-400/30 bg-white/5 flex items-center justify-center text-white text-lg">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer-backdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-[80] hidden" style="background:#05050a;"></div>
+  <aside id="mobile-drawer" class="fixed top-0 right-0 bottom-0 z-[81] w-72 max-w-[85vw] bg-[#0b0c1a] border-l border-indigo-400/25 p-5 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+      <div class="font-black text-lg grad-text">SK GRAPHIC</div>
+      <button onclick="toggleMobileDrawer(false)" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-white"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="flex flex-col gap-2 text-sm font-medium flex-1">
+      <button onclick="navigate('home');toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-white/10 flex items-center gap-3"><i class="fa-solid fa-house text-blue-400 w-5"></i>Home</button>
+      <button onclick="navigate('services');toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-white/10 flex items-center gap-3"><i class="fa-solid fa-layer-group text-purple-400 w-5"></i>Services</button>
+      <button onclick="navigate('portfolio');toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-white/10 flex items-center gap-3"><i class="fa-solid fa-images text-cyan-400 w-5"></i>3D Portfolio</button>
+      <button onclick="navigate('about');toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-white/10 flex items-center gap-3"><i class="fa-solid fa-address-card text-indigo-400 w-5"></i>About & Contact</button>
+      <button onclick="navigate('cart');toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-white/10 flex items-center gap-3"><i class="fa-solid fa-cart-shopping text-blue-300 w-5"></i>Cart</button>
+      <button onclick="navigate('payment-verify');toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-white/10 flex items-center gap-3"><i class="fa-solid fa-robot text-emerald-300 w-5"></i>Payment Auto-Verify</button>
+      <button onclick="navigate('booking');toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-white/10 flex items-center gap-3"><i class="fa-solid fa-calendar-check text-purple-300 w-5"></i>Booking</button>
+      <button onclick="navigate('customer-dashboard');toggleMobileDrawer(false)" id="mob-dashboard-btn" class="hidden text-left px-4 py-3 rounded-xl bg-cyan-500/10 text-cyan-200 flex items-center gap-3"><i class="fa-solid fa-gauge w-5"></i>Customer Dashboard</button>
+      <button onclick="navigate('admin-dashboard');toggleMobileDrawer(false)" id="mob-admin-btn" class="hidden text-left px-4 py-3 rounded-xl bg-purple-500/10 text-purple-200 flex items-center gap-3"><i class="fa-solid fa-shield-halved w-5"></i>Admin Dashboard</button>
+      <div class="my-2 border-t border-white/10"></div>
+      <button onclick="navigate('login');toggleMobileDrawer(false)" id="mob-login-btn" class="text-left px-4 py-3 rounded-xl bg-white/5 flex items-center gap-3"><i class="fa-solid fa-right-to-bracket text-blue-300 w-5"></i>Customer Login</button>
+      <button onclick="navigate('register');toggleMobileDrawer(false)" id="mob-register-btn" class="text-left px-4 py-3 rounded-xl btn-3d justify-center flex items-center gap-2"><i class="fa-solid fa-user-plus"></i>Create Account</button>
+      <button onclick="navigate('admin-login');toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl text-slate-400 hover:text-purple-300 flex items-center gap-3"><i class="fa-solid fa-user-shield w-5"></i>Owner Admin Login</button>
+      <button onclick="logoutCurrentUser();toggleMobileDrawer(false)" id="mob-logout-btn" class="hidden text-left px-4 py-3 rounded-xl bg-rose-500/15 text-rose-200 flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-5"></i>Logout</button>
+    </div>
+    <button onclick="openWhatsApp('Assalam o Alaikum SK GRAPHIC! I want to discuss a graphic design project.')" class="btn-3d-wa w-full py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+      <i class="fa-brands fa-whatsapp text-lg"></i>WhatsApp Owner
+    </button>
+  </aside>
+
+  <!-- Main SPA Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-28">
+
+    <!-- 1. HOMEPAGE VIEW -->
+    <section id="view-home" class="spa-view active-view">
+      <div class="relative py-8 sm:py-16 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-indigo-500/15 border border-indigo-400/30 text-cyan-300 mb-5">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            Owner: Sarfaraz Khan · Premium Studio
+          </div>
+          <h1 class="text-4xl sm:text-6xl xl:text-7xl font-black leading-[1.03] tracking-tight">
+            <span class="grad-text">SK GRAPHIC</span>
+          </h1>
+          <p class="text-lg sm:text-2xl font-bold text-white mt-3">
+            Professional Graphic Designing Services
+          </p>
+          <p class="text-slate-300/90 max-w-2xl mx-auto lg:mx-0 mt-4 text-base sm:text-lg leading-relaxed">
+            Creative Designs. Professional Identity. Powerful Branding. We craft high-impact logos, posters, banners, social media graphics, packaging, and complete brand identities.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <button onclick="handleGetStarted()" class="btn-3d px-6 py-3.5 rounded-xl text-sm sm:text-base flex items-center gap-2">
+              <i class="fa-solid fa-rocket"></i>Get Started
+            </button>
+            <button onclick="navigate('services')" class="btn-3d-ghost px-5 py-3.5 rounded-xl text-sm sm:text-base flex items-center gap-2">
+              <i class="fa-solid fa-compass"></i>Explore Services
+            </button>
+            <button onclick="handleCreateOrderShortcut()" class="btn-3d-ghost px-5 py-3.5 rounded-xl text-sm sm:text-base flex items-center gap-2">
+              <i class="fa-solid fa-circle-plus"></i>Create New Order
+            </button>
+            <button onclick="toggleAIChat(true)" class="btn-3d-ghost px-5 py-3.5 rounded-xl text-sm sm:text-base flex items-center gap-2">
+              <i class="fa-solid fa-robot text-cyan-300"></i>Talk to AI Assistant
+            </button>
+            <button onclick="openWhatsApp('Assalam o Alaikum SK GRAPHIC! I want to discuss a design project.')" class="btn-3d-wa px-6 py-3.5 rounded-xl text-sm sm:text-base flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i>Contact on WhatsApp
+            </button>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-sm text-slate-400">
+            <button onclick="navigate('login')" class="hover:text-white underline underline-offset-4 transition"><i class="fa-solid fa-right-to-bracket mr-1.5"></i>Customer Login</button>
+            <button onclick="navigate('register')" class="hover:text-white underline underline-offset-4 transition"><i class="fa-solid fa-user-plus mr-1.5"></i>Create Account</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex items-center justify-center relative hero-3d-stage py-6">
+          <div class="float-obj absolute -top-2 left-4 sm:left-8 glass-card px-3.5 py-2 text-xs font-semibold text-cyan-200 flex items-center gap-2 z-10">
+            <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i>Brand Identity
+          </div>
+          <div class="float-obj-delay absolute -bottom-2 right-4 sm:right-8 glass-card px-3.5 py-2 text-xs font-semibold text-indigo-200 flex items-center gap-2 z-10">
+            <i class="fa-solid fa-cube text-cyan-400"></i>3D Creative Studio
+          </div>
+          <div class="hero-logo-orb" role="img" aria-label="SK GRAPHIC 3D Emblem"></div>
+        </div>
+      </div>
+
+
+      <!-- Home Payment Methods (JazzCash & EasyPaisa) -->
+      <div class="mt-12">
+        <div class="glass-card tilt-3d p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Payment Accounts</span>
+              <h2 class="text-2xl font-black grad-text mt-1">JazzCash &amp; EasyPaisa</h2>
+            </div>
+            <span class="text-xs text-slate-400">Manual Verification · +92 345 8171138</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-rose-500/15 to-amber-500/10 border border-rose-400/35 flex items-center gap-4">
+              <span class="sk-logo-tile border border-amber-300/40"><span class="sk-logo sk-logo-jc" role="img" aria-label="JazzCash"><i></i><i></i></span></span>
+              <div class="min-w-0">
+                <div class="font-extrabold text-white tracking-wide">JazzCash</div>
+                <div class="text-amber-200 font-bold text-base select-all">03138171138</div>
+                <div class="text-xs text-slate-300">Barkat Ali</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-500/15 to-cyan-500/10 border border-emerald-400/35 flex items-center gap-4">
+              <span class="sk-logo-tile border border-emerald-300/40"><span class="sk-logo sk-logo-ep" role="img" aria-label="Easypaisa"><i></i><i></i></span></span>
+              <div class="min-w-0">
+                <div class="font-extrabold text-white tracking-wide">EasyPaisa</div>
+                <div class="text-emerald-200 font-bold text-base select-all">03111362358</div>
+                <div class="text-xs text-slate-300">Arsllah</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Services Preview -->
+      <div class="mt-14">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">What We Craft</span>
+            <h2 class="text-2xl sm:text-3xl font-black grad-text mt-1">Graphic Designing Services</h2>
+          </div>
+          <button onclick="navigate('services')" class="text-sm font-semibold text-blue-300 hover:text-white transition">View All 12 Services <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        </div>
+        <div id="home-services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <p class="text-xs text-slate-400 mt-4">
+          <i class="fa-solid fa-circle-info text-indigo-400 mr-1"></i>
+          Note: We do <strong>not</strong> offer Label Designing and do <strong>not</strong> display fixed prices. Quotations are confirmed directly on WhatsApp.
+        </p>
+      </div>
+
+      <!-- Featured Portfolio Preview -->
+      <div class="mt-16">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-400">Showcase</span>
+            <h2 class="text-2xl sm:text-3xl font-black grad-text mt-1">3D Portfolio Highlights</h2>
+          </div>
+          <button onclick="navigate('portfolio')" class="text-sm font-semibold text-purple-300 hover:text-white transition">Open Full Portfolio <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        </div>
+        <div id="home-portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES VIEW -->
+    <section id="view-services" class="spa-view py-6">
+      <div class="max-w-3xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Capabilities</span>
+        <h2 class="text-3xl sm:text-4xl font-black grad-text mt-1">Graphic Designing Services</h2>
+        <p class="text-slate-300 mt-3">
+          Custom, high-impact visual solutions by <strong>Sarfaraz Khan</strong>. We do <strong>not</strong> offer Label Designing and do <strong>not</strong> use fixed price lists.
+        </p>
+      </div>
+      <div id="all-services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. PORTFOLIO VIEW -->
+    <section id="view-portfolio" class="spa-view py-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-purple-400">Selected Works</span>
+          <h2 class="text-3xl sm:text-4xl font-black grad-text mt-1">Premium 3D Portfolio</h2>
+        </div>
+      </div>
+      <div id="portfolio-filters" class="flex flex-wrap gap-2 mb-7"></div>
+      <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 4. CUSTOMER REGISTRATION VIEW -->
+    <section id="view-register" class="spa-view py-6">
+      <div class="max-w-xl mx-auto glass-card p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center mx-auto mb-3 text-cyan-300 text-xl">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black grad-text">Create Customer Account</h2>
+          <p class="text-sm text-slate-400 mt-1">Register to submit orders & upload payment proofs.</p>
+        </div>
+
+        <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name *</label>
+            <input type="text" id="reg-name" required class="sk-input" placeholder="e.g. Ali Raza" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Father Name (optional)</label>
+            <input type="text" id="reg-father" class="sk-input" placeholder="Optional" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Mobile Number *</label>
+              <input type="tel" id="reg-phone" required class="sk-input" placeholder="03xx-xxxxxxx" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">WhatsApp Number *</label>
+              <input type="tel" id="reg-wa" required class="sk-input" placeholder="03xx-xxxxxxx" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address (optional)</label>
+            <input type="email" id="reg-email" class="sk-input" placeholder="name@example.com" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Create Password *</label>
+              <input type="password" id="reg-password" required minlength="6" class="sk-input" placeholder="Min 6 chars" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Confirm Password *</label>
+              <input type="password" id="reg-confirm" required minlength="6" class="sk-input" placeholder="Repeat password" />
+            </div>
+          </div>
+          <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer pt-1">
+            <input type="checkbox" id="reg-terms" required class="mt-0.5 rounded accent-indigo-500" />
+            <span>I accept the Terms & Conditions and understand payments are verified manually by Sarfaraz Khan.</span>
+          </label>
+          <button type="submit" class="btn-3d w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-circle"></i>Register Now
+          </button>
+        </form>
+
+        <div id="register-success-box" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 text-center space-y-3">
+          <div class="text-emerald-300 font-bold text-lg"><i class="fa-solid fa-circle-check mr-1"></i>Registration Submitted!</div>
+          <p class="text-sm text-slate-200">Customer ID: <strong id="reg-created-id" class="text-cyan-300"></strong></p>
+          <p class="text-xs text-amber-200">Status: <strong>Pending Verification</strong>. Notify owner Sarfaraz Khan on WhatsApp for review.</p>
+          <div class="flex flex-wrap justify-center gap-2 pt-1">
+            <button id="reg-notify-wa-btn" class="btn-3d-wa px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp"></i>Notify Owner on WhatsApp
+            </button>
+            <button onclick="navigate('login')" class="btn-3d-ghost px-4 py-2.5 rounded-xl text-xs">Go to Login</button>
+          </div>
+        </div>
+
+        <p class="text-center text-xs text-slate-400 mt-5">
+          Already have an account? <button onclick="navigate('login')" class="text-cyan-300 hover:underline font-semibold">Customer Login</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. CUSTOMER LOGIN VIEW -->
+    <section id="view-login" class="spa-view py-6">
+      <div class="max-w-md mx-auto glass-card p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center mx-auto mb-3 text-blue-300 text-xl">
+            <i class="fa-solid fa-right-to-bracket"></i>
+          </div>
+          <h2 class="text-2xl font-black grad-text">Customer Login</h2>
+          <p class="text-sm text-slate-400 mt-1">Sign in with your phone number or email.</p>
+        </div>
+
+        <form onsubmit="handleCustomerLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Mobile Number or Email</label>
+            <input type="text" id="login-identifier" required class="sk-input" placeholder="03xx-xxxxxxx or email" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+            <input type="password" id="login-password" required class="sk-input" placeholder="Enter password" />
+          </div>
+          <div id="login-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2"></div>
+          <button type="submit" class="btn-3d w-full py-3 rounded-xl text-sm">Login to Dashboard</button>
+        </form>
+
+        <div class="mt-5 flex items-center justify-between text-xs text-slate-400">
+          <button onclick="navigate('forgot-password')" class="hover:text-cyan-300 transition">Forgot Password?</button>
+          <button onclick="navigate('register')" class="text-blue-300 hover:underline font-semibold">Create Account</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FORGOT PASSWORD VIEW -->
+    <section id="view-forgot-password" class="spa-view py-6">
+      <div class="max-w-md mx-auto glass-card p-6 sm:p-8 text-center">
+        <h2 class="text-2xl font-black grad-text mb-2">Account Recovery</h2>
+        <p class="text-sm text-slate-400 mb-4">1. WhatsApp par message bhejein · 2. OTP verify karein · 3. Naya password set karein.</p>
+
+        <!-- Step 1: Send WhatsApp message -->
+        <form id="forgot-step-1" onsubmit="handleForgotPassword(event)" class="space-y-3 text-left">
+          <label class="block text-xs font-semibold text-slate-300">Step 1: Registered Mobile Number</label>
+          <input type="tel" id="forgot-phone" required class="sk-input" placeholder="03xx-xxxxxxx" />
+          <button type="submit" class="btn-3d-wa w-full py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>Send Message &amp; Wait for OTP
+          </button>
+        </form>
+
+        <!-- Step 2: Waiting & OTP Verification (accepts any of the 3 configured OTP codes) -->
+        <div id="forgot-step-2" class="hidden mt-5 pt-5 border-t border-white/10 space-y-3 text-left">
+          <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs">
+            <strong>Message sent!</strong> Ab OTP ka wait karein aur neeche 3 OTPs mein se koi ek enter kar ke confirm karein.
+          </div>
+          <label class="block text-xs font-semibold text-slate-300">Step 2: Enter OTP Code</label>
+          <input type="text" id="forgot-otp-input" class="sk-input" placeholder="Enter OTP code" />
+          <button type="button" onclick="verifyForgotOTP()" class="btn-3d w-full py-2.5 rounded-xl text-xs">Confirm OTP</button>
+          <div id="forgot-otp-msg" class="text-xs"></div>
+        </div>
+
+        <!-- Step 3: Set New Password -->
+        <div id="forgot-step-3" class="hidden mt-5 pt-5 border-t border-white/10 space-y-3 text-left">
+          <div class="text-xs text-emerald-300 font-semibold">OTP confirmed! Ab apna naya password set karein.</div>
+          <label class="block text-xs font-semibold text-slate-300">Step 3: New Password</label>
+          <input type="password" id="forgot-new-password" minlength="6" class="sk-input" placeholder="New password (min 6 chars)" />
+          <button type="button" onclick="resetForgotPassword()" class="btn-3d w-full py-2.5 rounded-xl text-xs">Save New Password</button>
+        </div>
+
+        <button onclick="navigate('login')" class="mt-5 text-xs text-slate-400 hover:text-white">Back to Login</button>
+      </div>
+    </section>
+
+    <!-- 7. CUSTOMER DASHBOARD VIEW -->
+    <section id="view-customer-dashboard" class="spa-view py-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Client Workspace</span>
+          <h2 class="text-2xl sm:text-3xl font-black grad-text mt-1">Customer Dashboard</h2>
+          <p id="cust-welcome-sub" class="text-sm text-slate-400"></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openOrderModal()" class="btn-3d px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i>New Design Order
+          </button>
+          <button onclick="openWhatsApp('Assalam o Alaikum SK GRAPHIC! Need help with my order.')" class="btn-3d-wa px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>WhatsApp Owner
+          </button>
+        </div>
+      </div>
+
+      <div id="cust-verification-banner" class="hidden mb-6 p-4 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-amber-200 text-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <strong>Status: Pending Verification</strong> — Owner Sarfaraz Khan will verify your account.
+        </div>
+        <button onclick="notifyOwnerPendingVerification()" class="btn-3d-wa px-3.5 py-2 rounded-xl text-xs">Notify Owner</button>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4 mb-6">
+        <div class="glass-card p-5">
+          <div class="text-xs text-slate-400">Customer ID</div>
+          <div id="cust-kpi-id" class="text-xl font-black text-cyan-300 mt-1">—</div>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-xs text-slate-400">Total Orders</div>
+          <div id="cust-kpi-orders" class="text-2xl font-black text-white mt-1">0</div>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-xs text-slate-400">Payments Submitted</div>
+          <div id="cust-kpi-pays" class="text-2xl font-black text-purple-300 mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="glass-card p-5">
+          <h3 class="text-lg font-bold text-white mb-3"><i class="fa-solid fa-box-open text-cyan-400 mr-2"></i>My Orders</h3>
+          <div id="cust-orders-list" class="space-y-3 text-sm"></div>
+        </div>
+        <div class="glass-card p-5">
+          <h3 class="text-lg font-bold text-white mb-3"><i class="fa-solid fa-receipt text-purple-400 mr-2"></i>Payment Proofs</h3>
+          <div id="cust-payments-list" class="space-y-3 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. OWNER ADMIN LOGIN VIEW (USERNAME: SKGRPHIC, PASSCODE: 0099ssdd*A) -->
+    <section id="view-admin-login" class="spa-view py-6">
+      <div class="max-w-md mx-auto glass-card p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center mx-auto mb-3 text-purple-300 text-xl">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h2 class="text-2xl font-black grad-text">Owner Admin Login</h2>
+          <p class="text-xs text-slate-400 mt-1">Authorized access only for <strong>Sarfaraz Khan</strong>.</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Admin Username</label>
+            <input type="text" id="admin-username-input" required autocomplete="username" class="sk-input" placeholder="Enter admin username" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Admin Passcode</label>
+            <div class="relative">
+              <input type="password" id="admin-passcode-input" required autocomplete="current-password" class="sk-input pr-11" placeholder="Enter admin passcode" />
+              <button type="button" onclick="toggleAdminPassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                <i id="admin-eye-icon" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div id="admin-login-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2">
+            Invalid owner credentials.
+          </div>
+          <button type="submit" class="btn-3d w-full py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-lock-open"></i>Access Owner Console
+          </button>
+        </form>
+        <p class="text-[11px] text-slate-500 text-center mt-4">
+          Production note: Connect server-side RBAC authentication before public launch.
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. OWNER ADMIN DASHBOARD VIEW -->
+    <section id="view-admin-dashboard" class="spa-view py-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-purple-400">Owner Console</span>
+          <h2 class="text-2xl sm:text-3xl font-black grad-text mt-1">SK GRAPHIC Admin Dashboard</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openPortfolioModal()" class="btn-3d px-4 py-2 rounded-xl text-xs"><i class="fa-solid fa-plus mr-1"></i>Add Portfolio Item</button>
+          <button onclick="exportBackupJSON()" class="btn-3d-ghost px-4 py-2 rounded-xl text-xs"><i class="fa-solid fa-download mr-1"></i>Export JSON</button>
+          <button onclick="clearAllPlatformData()" class="px-4 py-2 rounded-xl text-xs bg-amber-500/20 text-amber-200 border border-amber-500/30 hover:bg-amber-500/30 transition"><i class="fa-solid fa-trash mr-1"></i>Clear All</button>
+          <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl text-xs bg-rose-500/20 text-rose-200 border border-rose-500/30">Lock Admin</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="glass-card p-4"><div class="text-xs text-slate-400">Customers</div><div id="adm-kpi-users" class="text-2xl font-black text-white mt-1">0</div></div>
+        <div class="glass-card p-4"><div class="text-xs text-slate-400">Orders</div><div id="adm-kpi-orders" class="text-2xl font-black text-cyan-300 mt-1">0</div></div>
+        <div class="glass-card p-4"><div class="text-xs text-slate-400">Payments</div><div id="adm-kpi-pays" class="text-2xl font-black text-purple-300 mt-1">0</div></div>
+        <div class="glass-card p-4"><div class="text-xs text-slate-400">Notifications</div><div id="adm-kpi-notes" class="text-2xl font-black text-emerald-300 mt-1">0</div></div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="glass-card p-5">
+          <h3 class="font-bold text-white mb-3">Customers</h3>
+          <div id="adm-users-list" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="glass-card p-5">
+          <h3 class="font-bold text-white mb-3">Orders</h3>
+          <div id="adm-orders-list" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="glass-card p-5">
+          <h3 class="font-bold text-white mb-3">Payment Proofs</h3>
+          <div id="adm-payments-list" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="glass-card p-5">
+          <h3 class="font-bold text-white mb-3">Notification Center</h3>
+          <div id="adm-notes-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ABOUT & CONTACT VIEW -->
+    <!-- ==================== CART PAGE ==================== -->
+    <section id="view-cart" class="spa-view py-6">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap gap-2 mb-5 text-xs">
+          <button onclick="navigate('cart')" class="sk-tool-tab" data-tab="cart"><i class="fa-solid fa-cart-shopping"></i>Cart</button>
+          <button onclick="navigate('payment-verify')" class="sk-tool-tab" data-tab="payment-verify"><i class="fa-solid fa-robot"></i>Payment Verify</button>
+          <button onclick="navigate('booking')" class="sk-tool-tab" data-tab="booking"><i class="fa-solid fa-calendar-check"></i>Booking</button>
+        </div>
+        <div class="glass-card p-6">
+          <div class="flex items-center gap-4 mb-6">
+          <div class="sk-logo-wrap"><svg class="sk-official-logo" width="72" height="72" viewBox="0 0 64 64" role="img" aria-label="SK GRAPHIC cart logo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gcart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#gcart)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><polygon points="32,8.5 52.3,20.2 52.3,43.8 32,55.5 11.7,43.8 11.7,20.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/><path d="M18 22h5l4 17a2 2 0 0 0 2 1.5h13a2 2 0 0 0 2-1.5l3-12H25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="46" r="2.8" fill="#fff"/><circle cx="42" cy="46" r="2.8" fill="#fff"/></svg></div>
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">SK GRAPHIC · Official</span>
+            <h2 class="text-2xl sm:text-3xl font-black grad-text leading-tight">CART</h2>
+            <p class="text-xs text-slate-400 mt-1">Apni zaroorat ki services chunein, phir Booking par jayen.</p>
+          </div>
+        </div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-white text-sm">Your Cart</span>
+            <span id="sk-cart-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300">0 items</span>
+          </div>
+          <select id="sk-cart-service" class="sk-input mb-3">
+            <option value="Logo Designing">Logo Designing</option>
+            <option value="Business Card Designing">Business Card Designing</option>
+            <option value="Poster Designing">Poster Designing</option>
+            <option value="Banner Designing">Banner Designing</option>
+            <option value="Flyer Designing">Flyer Designing</option>
+            <option value="Social Media Post Designing">Social Media Post Designing</option>
+            <option value="YouTube Thumbnail Designing">YouTube Thumbnail Designing</option>
+            <option value="Packaging Designing">Packaging Designing</option>
+            <option value="Brochure Designing">Brochure Designing</option>
+            <option value="Brand Identity Designing">Brand Identity Designing</option>
+            <option value="Invitation Card Designing">Invitation Card Designing</option>
+            <option value="Custom Graphic Designing">Custom Graphic Designing</option>
+          </select>
+          <button type="button" onclick="addServiceToCart()" class="btn-3d w-full py-3 rounded-xl text-sm"><i class="fa-solid fa-cart-shopping mr-2"></i>Add to Cart</button>
+          <div id="sk-cart-items" class="mt-4 space-y-2 text-sm text-slate-300 max-h-64 overflow-y-auto"></div>
+          <button type="button" onclick="navigate('booking')" class="btn-3d-ghost w-full py-3 rounded-xl text-sm mt-4"><i class="fa-solid fa-calendar-check mr-2"></i>Continue to Booking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ONLINE PAYMENT AUTO VERIFY ==================== -->
+    <section id="view-payment-verify" class="spa-view py-6">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap gap-2 mb-5 text-xs">
+          <button onclick="navigate('cart')" class="sk-tool-tab" data-tab="cart"><i class="fa-solid fa-cart-shopping"></i>Cart</button>
+          <button onclick="navigate('payment-verify')" class="sk-tool-tab" data-tab="payment-verify"><i class="fa-solid fa-robot"></i>Payment Verify</button>
+          <button onclick="navigate('booking')" class="sk-tool-tab" data-tab="booking"><i class="fa-solid fa-calendar-check"></i>Booking</button>
+        </div>
+        <div class="glass-card p-6">
+          <div class="flex items-center gap-4 mb-6">
+          <div class="sk-logo-wrap"><svg class="sk-official-logo" width="72" height="72" viewBox="0 0 64 64" role="img" aria-label="SK GRAPHIC pay logo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gpay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#gpay)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><polygon points="32,8.5 52.3,20.2 52.3,43.8 32,55.5 11.7,43.8 11.7,20.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/><path d="M32 15l13 4.5v9.5c0 8.5-5.6 14-13 17-7.4-3-13-8.5-13-17v-9.5z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M26 30.5l5 5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="10.5" r="1.8" fill="#fff"/><circle cx="14.5" cy="32" r="1.6" fill="#fff" opacity=".8"/><circle cx="49.5" cy="32" r="1.6" fill="#fff" opacity=".8"/></svg></div>
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">SK GRAPHIC · Official</span>
+            <h2 class="text-2xl sm:text-3xl font-black grad-text leading-tight">Online Payment Auto-Verify</h2>
+            <p class="text-xs text-slate-400 mt-1">AI Agent aap ki Transaction ID aur screenshot check karta hai.</p>
+          </div>
+        </div>
+          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-100 mb-4">
+            <span class="sk-logo sk-logo-jc sk-pay-logo" role="img" aria-label="JazzCash"><i></i><i></i></span>JazzCash: <b>03138171138</b> (Barkat Ali) &nbsp;·&nbsp; <span class="sk-logo sk-logo-ep sk-pay-logo" role="img" aria-label="Easypaisa"><i></i><i></i></span>EasyPaisa: <b>03111362358</b> (Arsllah)
+          </div>
+          <div class="space-y-3">
+            <select id="sk-autoverify-method" class="sk-input">
+              <option value="JazzCash">JazzCash</option>
+              <option value="EasyPaisa">EasyPaisa</option>
+            </select>
+            <input type="text" id="sk-autoverify-tx" class="sk-input" placeholder="Transaction ID (e.g. TX123456)" />
+            <input type="file" id="sk-autoverify-file" accept="image/*" class="sk-input !py-2" />
+            <button type="button" onclick="runAIPaymentAutoVerify()" class="btn-3d-wa w-full py-3 rounded-xl text-sm"><i class="fa-solid fa-robot mr-2"></i>Auto Verify with AI</button>
+          </div>
+          <div id="sk-autoverify-result" class="mt-4 text-sm"></div>
+          <p class="text-[11px] text-slate-500 mt-4">Final confirmation Sarfaraz Khan WhatsApp par karte hain: +92 345 8171138</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOOKING PAGE ==================== -->
+    <section id="view-booking" class="spa-view py-6">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap gap-2 mb-5 text-xs">
+          <button onclick="navigate('cart')" class="sk-tool-tab" data-tab="cart"><i class="fa-solid fa-cart-shopping"></i>Cart</button>
+          <button onclick="navigate('payment-verify')" class="sk-tool-tab" data-tab="payment-verify"><i class="fa-solid fa-robot"></i>Payment Verify</button>
+          <button onclick="navigate('booking')" class="sk-tool-tab" data-tab="booking"><i class="fa-solid fa-calendar-check"></i>Booking</button>
+        </div>
+        <div class="glass-card p-6">
+          <div class="flex items-center gap-4 mb-6">
+          <div class="sk-logo-wrap"><svg class="sk-official-logo" width="72" height="72" viewBox="0 0 64 64" role="img" aria-label="SK GRAPHIC book logo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gbook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#gbook)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><polygon points="32,8.5 52.3,20.2 52.3,43.8 32,55.5 11.7,43.8 11.7,20.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/><rect x="17" y="21" width="30" height="26" rx="4.5" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="2.4"/><path d="M17 29h30" stroke="#fff" stroke-width="2.4"/><path d="M25 17v7M39 17v7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M26 38l4.5 4.5L39 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">SK GRAPHIC · Official</span>
+            <h2 class="text-2xl sm:text-3xl font-black grad-text leading-tight">Booking</h2>
+            <p class="text-xs text-slate-400 mt-1">Slot aur project brief Sarfaraz Khan ke liye book karein.</p>
+          </div>
+        </div>
+          <form onsubmit="handleQuickBooking(event)" class="space-y-3">
+            <input type="text" id="sk-book-name" required class="sk-input" placeholder="Your Name" />
+            <input type="tel" id="sk-book-phone" required class="sk-input" placeholder="WhatsApp / Mobile" />
+            <input type="date" id="sk-book-date" required class="sk-input" />
+            <button type="submit" class="btn-3d w-full py-3 rounded-xl text-sm"><i class="fa-solid fa-calendar-check mr-2"></i>Confirm Booking</button>
+          </form>
+          <div id="sk-book-status" class="mt-3 text-sm text-cyan-300"></div>
+          <p class="text-[11px] text-slate-500 mt-4">Quotation WhatsApp par confirm hoti hai. Label Designing available nahi hai.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-about" class="spa-view py-6">
+      <div class="glass-card p-6 sm:p-8 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Studio Profile</span>
+        <h2 class="text-3xl font-black grad-text">About SK GRAPHIC</h2>
+        <p class="text-slate-300 leading-relaxed">
+          <strong>SK GRAPHIC</strong> is the creative studio of <strong>Sarfaraz Khan</strong>. We deliver custom logos, business cards, posters, banners, flyers, social media creatives, YouTube thumbnails, packaging, brochures, invitation cards, and full brand identities.
+        </p>
+        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-sm">
+          <strong>Important Rule:</strong> SK GRAPHIC does <strong>NOT</strong> provide Label Designing and does <strong>NOT</strong> display fixed prices.
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-xs text-slate-400">Owner & WhatsApp</div>
+            <div class="font-bold text-white mt-1">Sarfaraz Khan · +92 345 8171138</div>
+            <button onclick="openWhatsApp('Assalam o Alaikum SK GRAPHIC!')" class="btn-3d-wa px-4 py-2 rounded-xl text-xs mt-3">Chat on WhatsApp</button>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-xs text-slate-400">Manual Payment Accounts</div>
+            <div class="text-xs text-slate-200 mt-1 space-y-1">
+              <div><span class="sk-logo sk-logo-jc sk-pay-logo" role="img" aria-label="JazzCash"><i></i><i></i></span><strong>JazzCash:</strong> 03138171138 — Barkat Ali</div>
+              <div><span class="sk-logo sk-logo-ep sk-pay-logo" role="img" aria-label="Easypaisa"><i></i><i></i></span><strong>Easypaisa:</strong> 03111362358 — Arsllah</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-indigo-400/20 bg-[#07070d]/90 py-8 px-4 sm:px-6 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-white">SK GRAPHIC – SARFARAZ KHAN</strong> · WhatsApp: +923458171138
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <button onclick="navigate('home')" class="hover:text-white">Home</button>
+        <button onclick="navigate('services')" class="hover:text-white">Services</button>
+        <button onclick="navigate('portfolio')" class="hover:text-white">Portfolio</button>
+        <button onclick="navigate('about')" class="hover:text-white">About</button>
+        <button onclick="navigate('cart')" class="hover:text-white">Cart</button>
+        <button onclick="navigate('payment-verify')" class="hover:text-white">Payment Verify</button>
+        <button onclick="navigate('booking')" class="hover:text-white">Booking</button>
+        <button onclick="navigate('admin-login')" class="hover:text-purple-300">Admin</button>
+      </div>
+          <div class="flex flex-wrap items-center gap-3 w-full pt-4 border-t border-white/10">
+        <span class="uppercase tracking-widest text-[10px] text-slate-500">We accept</span>
+        <span class="sk-pay-badge"><span class="sk-logo sk-logo-jc sk-pay-logo" role="img" aria-label="JazzCash"><i></i><i></i></span> JazzCash</span>
+        <span class="sk-pay-badge"><span class="sk-logo sk-logo-ep sk-pay-logo" role="img" aria-label="Easypaisa"><i></i><i></i></span> Easypaisa</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Assistant Button -->
+  <button id="floating-ai-btn" onclick="toggleAIChat()" aria-label="AI Assistant" class="w-14 h-14 rounded-full btn-3d flex items-center justify-center text-xl">
+    <i class="fa-solid fa-robot"></i>
+  </button>
+
+  <!-- Floating WhatsApp Button -->
+  <button id="floating-wa-btn" onclick="openWhatsApp('Assalam o Alaikum SK GRAPHIC!')" aria-label="WhatsApp SK GRAPHIC" class="w-16 h-16 rounded-full btn-3d-wa flex items-center justify-center text-3xl">
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+
+  <!-- AI Chat Drawer -->
+  <div id="ai-chat-widget" class="hidden fixed right-4 bottom-40 z-[85] w-[min(360px,calc(100vw-2rem))] h-[min(450px,62vh)] glass-card flex flex-col overflow-hidden shadow-2xl">
+    <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-indigo-950/50">
+      <span class="font-bold text-sm text-white"><i class="fa-solid fa-robot text-cyan-300 mr-2"></i>SK GRAPHIC AI</span>
+      <button onclick="toggleAIChat(false)" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div>
+    <form onsubmit="handleAIChatSubmit(event)" class="p-2.5 border-t border-white/10 flex gap-2">
+      <input id="ai-chat-input" type="text" class="sk-input !py-2 !text-xs" placeholder="Ask about services, payment..." />
+      <button type="submit" class="btn-3d px-3.5 py-2 rounded-xl text-xs">Send</button>
+    </form>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="order-modal" class="hidden fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Create Design Order</h3>
+        <button onclick="closeOrderModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="handleOrderSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Service</label>
+          <select id="order-service" class="sk-input"></select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Project Title</label>
+          <input type="text" id="order-title" required class="sk-input" placeholder="e.g. Modern Tech Logo" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Description</label>
+          <textarea id="order-desc" rows="3" required class="sk-input" placeholder="Colors, style, dimensions, notes..."></textarea>
+        </div>
+        <button type="submit" class="btn-3d w-full py-3 rounded-xl text-sm">Submit Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Proof Modal -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Upload Payment Proof</h3>
+        <button onclick="closePaymentModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs space-y-1">
+        <div><span class="sk-logo sk-logo-jc sk-pay-logo" role="img" aria-label="JazzCash"><i></i><i></i></span><strong>JazzCash:</strong> 03138171138 — Barkat Ali</div>
+        <div><span class="sk-logo sk-logo-ep sk-pay-logo" role="img" aria-label="Easypaisa"><i></i><i></i></span><strong>Easypaisa:</strong> 03111362358 — Arsllah</div>
+      </div>
+      <form onsubmit="handlePaymentSubmit(event)" class="space-y-3">
+        <input type="hidden" id="pay-order-id" />
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Method</label>
+          <select id="pay-method" class="sk-input">
+            <option value="JazzCash">JazzCash</option>
+            <option value="Easypaisa">Easypaisa</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Amount (PKR)</label>
+            <input type="number" id="pay-amount" required class="sk-input" placeholder="e.g. 2500" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Transaction ID</label>
+            <input type="text" id="pay-tx" required class="sk-input" placeholder="TX ID" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Screenshot</label>
+          <input type="file" id="pay-file" accept="image/*" required class="sk-input" />
+        </div>
+        <button type="submit" class="btn-3d w-full py-3 rounded-xl text-sm">Submit Payment Proof</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Portfolio Add Modal -->
+  <div id="portfolio-modal" class="hidden fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Add Portfolio Item</h3>
+        <button onclick="closePortfolioModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="handlePortfolioSubmit(event)" class="space-y-3">
+        <input type="text" id="pf-title" required class="sk-input" placeholder="Project Title" />
+        <select id="pf-cat" class="sk-input"></select>
+        <input type="url" id="pf-url" class="sk-input" placeholder="Image URL (optional)" />
+        <button type="submit" class="btn-3d w-full py-3 rounded-xl text-sm">Save Item</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed left-1/2 bottom-6 -translate-x-1/2 translate-y-16 opacity-0 transition-all duration-300 z-[120] px-5 py-3 rounded-xl bg-slate-900 border border-indigo-400/40 text-white text-sm font-semibold pointer-events-none"></div>
+
+  <script>
+    const OWNER_WHATSAPP = '923458171138';
+    const ADMIN_USERNAME = 'SKGRPHIC';
+    const ADMIN_PASSCODE = '0099ssdd*A';
+
+    const SERVICES = [
+      { name: 'Logo Designing', icon: 'fa-pen-nib', desc: 'Memorable brand marks & 3D emblems.' },
+      { name: 'Business Card Designing', icon: 'fa-id-card', desc: 'Print-ready executive cards.' },
+      { name: 'Poster Designing', icon: 'fa-image', desc: 'Event, campaign & promotional posters.' },
+      { name: 'Banner Designing', icon: 'fa-flag', desc: 'Web headers, flex & outdoor banners.' },
+      { name: 'Flyer Designing', icon: 'fa-file-lines', desc: 'Clean marketing flyers.' },
+      { name: 'Social Media Post Designing', icon: 'fa-hashtag', desc: 'Instagram, Facebook & reel creatives.' },
+      { name: 'YouTube Thumbnail Designing', icon: 'fa-play', desc: 'High-CTR thumbnails.' },
+      { name: 'Packaging Designing', icon: 'fa-box-open', desc: 'Boxes, pouches & product mockups.' },
+      { name: 'Brochure Designing', icon: 'fa-book-open', desc: 'Multi-fold corporate brochures.' },
+      { name: 'Brand Identity Designing', icon: 'fa-wand-magic-sparkles', desc: 'Complete visual guidelines.' },
+      { name: 'Invitation Card Designing', icon: 'fa-envelope-open-text', desc: 'Weddings & formal events.' },
+      { name: 'Custom Graphic Designing', icon: 'fa-sliders', desc: 'Tailored graphics on demand.' }
+    ];
+
+    const PORTFOLIO_CATEGORIES = [
+      'All', 'Logo Designs', 'Poster Designs', 'Banner Designs', 'Business Cards',
+      'Social Media Designs', 'Packaging Designs', 'Thumbnails', 'Brand Identity'
+    ];
+
+    const ORDER_STATUSES = [
+      'Pending', 'Reviewing', 'In Progress', 'Revision Required', 'Completed', 'Delivered', 'Cancelled'
+    ];
+
+    const STORAGE = {
+      get(k, d) { try { return JSON.parse(localStorage.getItem('skg_' + k)) ?? d; } catch { return d; } },
+      set(k, v) { localStorage.setItem('skg_' + k, JSON.stringify(v)); }
+    };
+
+    const state = {
+      users: STORAGE.get('users', []),
+      orders: STORAGE.get('orders', []),
+      payments: STORAGE.get('payments', []),
+      notifications: STORAGE.get('notifications', []),
+      portfolio: STORAGE.get('portfolio', [
+        { id: 'PF-1', title: 'Apex 3D Brand Mark', category: 'Logo Designs', url: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20360%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%235ce1e6%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%234f8cff%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%239b5cff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22360%22%20fill%3D%22%230b0d1f%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22180%22%20r%3D%22105%22%20fill%3D%22url%28%23g1%29%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cpolygon%20points%3D%22300%2C72%20396%2C128%20396%2C232%20300%2C288%20204%2C232%20204%2C128%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g1%29%22%20stroke-width%3D%228%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22206%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2278%22%20font-weight%3D%22900%22%3ESK%3C/text%3E%0A%3C/svg%3E' },
+        { id: 'PF-2', title: 'Launch Campaign Poster', category: 'Poster Designs', url: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20360%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%237c3aed%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22360%22%20fill%3D%22url%28%23g2%29%22/%3E%0A%20%20%3Crect%20x%3D%2265%22%20y%3D%2245%22%20width%3D%22470%22%20height%3D%22270%22%20rx%3D%2218%22%20fill%3D%22rgba%287%2C7%2C13%2C0.55%29%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20fill%3D%22%2367e8f9%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22800%22%20letter-spacing%3D%226%22%3EGRAND%20LAUNCH%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22208%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22900%22%3EPOSTER%20DESIGN%3C/text%3E%0A%20%20%3Crect%20x%3D%22215%22%20y%3D%22238%22%20width%3D%22170%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%2338bdf8%22/%3E%0A%3C/svg%3E' },
+        { id: 'PF-3', title: 'Luxury Box Mockup', category: 'Packaging Designs', url: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20360%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g3%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22360%22%20fill%3D%22url%28%23g3%29%22/%3E%0A%20%20%3Cpolygon%20points%3D%22300%2C68%20425%2C130%20300%2C192%20175%2C130%22%20fill%3D%22%2360a5fa%22/%3E%0A%20%20%3Cpolygon%20points%3D%22175%2C130%20300%2C192%20300%2C308%20175%2C246%22%20fill%3D%22%231d4ed8%22/%3E%0A%20%20%3Cpolygon%20points%3D%22425%2C130%20300%2C192%20300%2C308%20425%2C246%22%20fill%3D%22%237c3aed%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22800%22%3EPACKAGING%3C/text%3E%0A%3C/svg%3E' },
+        { id: 'PF-4', title: 'Creator Thumbnail Pack', category: 'Thumbnails', url: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20360%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g4%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23090b16%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%239333ea%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22360%22%20fill%3D%22url%28%23g4%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22180%22%20r%3D%2264%22%20fill%3D%22%23ef4444%22/%3E%0A%20%20%3Cpolygon%20points%3D%22282%2C146%20344%2C180%20282%2C214%22%20fill%3D%22%23fff%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f8fafc%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22900%22%3EYOUTUBE%20THUMBNAIL%3C/text%3E%0A%3C/svg%3E' },
+        { id: 'PF-5', title: 'Executive Card Suite', category: 'Business Cards', url: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20360%22%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22360%22%20fill%3D%22%230b1021%22/%3E%0A%20%20%3Crect%20x%3D%2295%22%20y%3D%2275%22%20width%3D%22410%22%20height%3D%22210%22%20rx%3D%2220%22%20fill%3D%22%23111827%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22135%22%20y%3D%22145%22%20fill%3D%22%23fff%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22800%22%3ESARFARAZ%20KHAN%3C/text%3E%0A%20%20%3Ctext%20x%3D%22135%22%20y%3D%22182%22%20fill%3D%22%2394a3b8%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2216%22%3ECreative%20Graphic%20Designer%3C/text%3E%0A%20%20%3Ctext%20x%3D%22135%22%20y%3D%22245%22%20fill%3D%22%235ce1e6%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%3E%2B92%20345%208171138%3C/text%3E%0A%3C/svg%3E' },
+        { id: 'PF-6', title: 'Complete Identity Guide', category: 'Brand Identity', url: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20360%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g6%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230d335d%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23009e8e%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234f8cff%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22360%22%20fill%3D%22url%28%23g6%29%22/%3E%0A%20%20%3Crect%20x%3D%22110%22%20y%3D%2295%22%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2224%22%20fill%3D%22%23f8f9fa%22/%3E%0A%20%20%3Crect%20x%3D%22245%22%20y%3D%2295%22%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2224%22%20fill%3D%22%230d335d%22%20stroke%3D%22%23f8f9fa%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Crect%20x%3D%22380%22%20y%3D%2295%22%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2224%22%20fill%3D%22%23009e8e%22%20stroke%3D%22%23f8f9fa%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22900%22%3EBRAND%20IDENTITY%20KIT%3C/text%3E%0A%3C/svg%3E' }
+      ]),
+      sessionUserId: STORAGE.get('sessionUserId', null),
+      adminAuthenticated: STORAGE.get('adminAuthenticated', false),
+      activeCategory: 'All'
+    };
+
+    function saveAll() {
+      STORAGE.set('users', state.users);
+      STORAGE.set('orders', state.orders);
+      STORAGE.set('payments', state.payments);
+      STORAGE.set('notifications', state.notifications);
+      STORAGE.set('portfolio', state.portfolio);
+      STORAGE.set('sessionUserId', state.sessionUserId);
+      STORAGE.set('adminAuthenticated', state.adminAuthenticated);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function uid(prefix) { return prefix + '-' + Math.random().toString(36).slice(2, 8).toUpperCase(); }
+    function nowStr() { return new Date().toLocaleString(); }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-16');
+      el.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-16');
+      }, 2800);
+    }
+
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function addNotification(type, title, body) {
+      state.notifications.unshift({ id: uid('NTF'), type, title, body, createdAt: nowStr() });
+      saveAll();
+    }
+
+    function navigate(view) {
+      if (view === 'admin-dashboard' && !state.adminAuthenticated) {
+        view = 'admin-login';
+      }
+      if (view === 'customer-dashboard' && !state.sessionUserId) {
+        view = 'login';
+      }
+      document.querySelectorAll('.spa-view').forEach(el => el.classList.remove('active-view'));
+      const target = document.getElementById('view-' + view) || document.getElementById('view-home');
+      target.classList.add('active-view');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      syncAuthUI();
+      if (view === 'cart') renderCart();
+      document.querySelectorAll('.sk-tool-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === view));
+      if (view === 'customer-dashboard') renderCustomerDashboard();
+      if (view === 'admin-dashboard') renderAdminDashboard();
+    }
+
+    function toggleMobileDrawer(force) {
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      const open = force !== undefined ? force : drawer.classList.contains('translate-x-full');
+      drawer.classList.toggle('translate-x-full', !open);
+      backdrop.classList.toggle('hidden', !open);
+    }
+
+    function syncAuthUI() {
+      const loggedIn = Boolean(state.sessionUserId);
+      const isAdmin = Boolean(state.adminAuthenticated);
+
+      document.getElementById('header-login-btn').classList.toggle('hidden', loggedIn);
+      document.getElementById('header-register-btn').classList.toggle('hidden', loggedIn);
+      document.getElementById('header-logout-btn').classList.toggle('hidden', !loggedIn);
+      document.getElementById('nav-dashboard-btn').classList.toggle('hidden', !loggedIn);
+      document.getElementById('nav-admin-btn').classList.toggle('hidden', !isAdmin);
+
+      document.getElementById('mob-login-btn').classList.toggle('hidden', loggedIn);
+      document.getElementById('mob-register-btn').classList.toggle('hidden', loggedIn);
+      document.getElementById('mob-logout-btn').classList.toggle('hidden', !loggedIn);
+      document.getElementById('mob-dashboard-btn').classList.toggle('hidden', !loggedIn);
+      document.getElementById('mob-admin-btn').classList.toggle('hidden', !isAdmin);
+    }
+
+    function handleGetStarted() {
+      if (state.sessionUserId) navigate('customer-dashboard');
+      else navigate('register');
+    }
+
+    function handleCreateOrderShortcut() {
+      if (!state.sessionUserId) {
+        showToast('Please login or create an account first.');
+        navigate('login');
+        return;
+      }
+      navigate('customer-dashboard');
+      openOrderModal();
+    }
+
+    function renderServices() {
+      const homeGrid = document.getElementById('home-services-grid');
+      const allGrid = document.getElementById('all-services-grid');
+      const orderSelect = document.getElementById('order-service');
+
+      homeGrid.innerHTML = SERVICES.slice(0, 4).map(s => `
+        <div class="glass-card tilt-3d p-5">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/20 flex items-center justify-center text-cyan-300 text-lg mb-3">
+            <i class="fa-solid ${s.icon}"></i>
+          </div>
+          <h3 class="font-bold text-white">${esc(s.name)}</h3>
+          <p class="text-xs text-slate-400 mt-1">${esc(s.desc)}</p>
+        </div>
+      `).join('');
+
+      allGrid.innerHTML = SERVICES.map(s => `
+        <div class="glass-card tilt-3d p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-indigo-400/25 flex items-center justify-center text-cyan-300 text-xl mb-4">
+              <i class="fa-solid ${s.icon}"></i>
+            </div>
+            <h3 class="font-bold text-lg text-white">${esc(s.name)}</h3>
+            <p class="text-sm text-slate-400 mt-1">${esc(s.desc)}</p>
+          </div>
+          <button onclick="openWhatsApp('Assalam o Alaikum SK GRAPHIC! Quotation for ${s.name}.')" class="btn-3d-ghost mt-5 py-2.5 px-4 rounded-xl text-xs font-semibold">Request Quotation</button>
+        </div>
+      `).join('');
+
+      orderSelect.innerHTML = SERVICES.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+    }
+
+    function renderPortfolio() {
+      const filters = document.getElementById('portfolio-filters');
+      const grid = document.getElementById('portfolio-grid');
+      const homeGrid = document.getElementById('home-portfolio-grid');
+
+      filters.innerHTML = PORTFOLIO_CATEGORIES.map(cat => `
+        <button onclick="setPortfolioCategory('${esc(cat)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${state.activeCategory === cat ? 'btn-3d' : 'btn-3d-ghost'}">${esc(cat)}</button>
+      `).join('');
+
+      const list = state.portfolio.filter(p => state.activeCategory === 'All' || p.category === state.activeCategory);
+      grid.innerHTML = list.map(p => `
+        <div class="glass-card tilt-3d p-4">
+          <div class="h-40 rounded-xl bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-cyan-500/20 border border-white/10 flex items-center justify-center text-4xl text-white/80 mb-3 overflow-hidden">
+            ${p.url ? `<img src="${esc(p.url)}" alt="${esc(p.title)}" class="w-full h-full object-cover" />` : `<i class="fa-solid fa-cube"></i>`}
+          </div>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-200">${esc(p.category)}</span>
+          <h3 class="font-bold text-white mt-2">${esc(p.title)}</h3>
+        </div>
+      `).join('');
+
+      homeGrid.innerHTML = state.portfolio.slice(0, 3).map(p => `
+        <div class="glass-card tilt-3d p-4">
+          <div class="h-36 rounded-xl bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-cyan-500/20 flex items-center justify-center text-3xl text-white/80 mb-3">
+            <i class="fa-solid fa-cube"></i>
+          </div>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-indigo-500/20 text-cyan-200">${esc(p.category)}</span>
+          <h3 class="font-bold text-white mt-2">${esc(p.title)}</h3>
+        </div>
+      `).join('');
+
+      document.getElementById('pf-cat').innerHTML = PORTFOLIO_CATEGORIES.slice(1).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    }
+
+    function setPortfolioCategory(cat) {
+      state.activeCategory = cat;
+      renderPortfolio();
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const father = document.getElementById('reg-father').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const wa = document.getElementById('reg-wa').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const pwd = document.getElementById('reg-password').value;
+      const cpwd = document.getElementById('reg-confirm').value;
+
+      if (pwd !== cpwd) { showToast('Passwords do not match.'); return; }
+      if (state.users.some(u => u.phone === phone || (email && u.email === email))) {
+        showToast('Account already exists.'); return;
+      }
+
+      const id = uid('SKC');
+      const createdAt = nowStr();
+      state.users.push({ id, name, father, phone, wa, email, pwd: btoa(pwd), status: 'Pending Verification', createdAt });
+      const msg = `NEW CUSTOMER REGISTERED\nName: ${name}\nPhone: ${phone}\nCustomer ID: ${id}\nDate: ${createdAt}`;
+      addNotification('registration', 'New Customer Registered', msg);
+      saveAll();
+
+      document.getElementById('register-form').classList.add('hidden');
+      const box = document.getElementById('register-success-box');
+      document.getElementById('reg-created-id').textContent = id;
+      document.getElementById('reg-notify-wa-btn').onclick = () => openWhatsApp(msg);
+      box.classList.remove('hidden');
+      showToast('Account registered!');
+    }
+
+    function handleCustomerLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('login-identifier').value.trim();
+      const pwd = document.getElementById('login-password').value;
+      const user = state.users.find(u => (u.phone === id || (u.email && u.email === id)) && u.pwd === btoa(pwd));
+      const err = document.getElementById('login-error');
+      if (!user) {
+        err.textContent = 'Invalid credentials.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      state.sessionUserId = user.id;
+      saveAll();
+      navigate('customer-dashboard');
+      showToast('Welcome, ' + user.name);
+    }
+
+    const RECOVERY_OTP_CODES = ['1122333', '393929', '445561'];
+    let pendingRecoveryPhone = '';
+    let recoveryOtpVerified = false;
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const ph = document.getElementById('forgot-phone').value.trim();
+      pendingRecoveryPhone = ph;
+      recoveryOtpVerified = false;
+      const msg = `OTP RECOVERY REQUEST\nPhone: ${ph}\nDate: ${nowStr()}`;
+      addNotification('recovery', 'OTP Recovery Request', msg);
+      openWhatsApp(msg);
+
+      document.getElementById('forgot-step-2').classList.remove('hidden');
+      document.getElementById('forgot-step-3').classList.add('hidden');
+      document.getElementById('forgot-otp-msg').textContent = '';
+      showToast('Message sent! OTP option unlocked.');
+    }
+
+    function verifyForgotOTP() {
+      const code = document.getElementById('forgot-otp-input').value.trim();
+      const msgEl = document.getElementById('forgot-otp-msg');
+      if (RECOVERY_OTP_CODES.includes(code)) {
+        recoveryOtpVerified = true;
+        msgEl.className = 'text-xs text-emerald-300 font-semibold';
+        msgEl.textContent = 'OTP verified! Ab naya password enter karein.';
+        document.getElementById('forgot-step-3').classList.remove('hidden');
+        showToast('OTP confirmed!');
+      } else {
+        recoveryOtpVerified = false;
+        msgEl.className = 'text-xs text-rose-300 font-semibold';
+        msgEl.textContent = 'Invalid OTP. Please enter one of the valid OTP codes.';
+        showToast('Invalid OTP.');
+      }
+    }
+
+    function resetForgotPassword() {
+      if (!recoveryOtpVerified || !pendingRecoveryPhone) {
+        showToast('Pehle OTP confirm karein.');
+        return;
+      }
+      const newPwd = document.getElementById('forgot-new-password').value;
+      if (!newPwd || newPwd.length < 6) {
+        showToast('Password kam az kam 6 characters ka ho.');
+        return;
+      }
+      const user = state.users.find(u => u.phone === pendingRecoveryPhone || u.wa === pendingRecoveryPhone);
+      if (user) {
+        user.pwd = btoa(newPwd);
+        saveAll();
+      }
+      pendingRecoveryPhone = '';
+      recoveryOtpVerified = false;
+      document.getElementById('forgot-otp-input').value = '';
+      document.getElementById('forgot-new-password').value = '';
+      document.getElementById('forgot-step-2').classList.add('hidden');
+      document.getElementById('forgot-step-3').classList.add('hidden');
+      showToast('Password updated! Ab login karein.');
+      navigate('login');
+    }
+
+    function logoutCurrentUser() {
+      state.sessionUserId = null;
+      saveAll();
+      navigate('home');
+      showToast('Logged out.');
+    }
+
+    function renderCustomerDashboard() {
+      const me = state.users.find(u => u.id === state.sessionUserId);
+      if (!me) { navigate('login'); return; }
+
+      document.getElementById('cust-welcome-sub').textContent = `${me.name} · ${me.phone}`;
+      document.getElementById('cust-kpi-id').textContent = me.id;
+      document.getElementById('cust-verification-banner').classList.toggle('hidden', me.status === 'Verified');
+
+      const myOrders = state.orders.filter(o => o.userId === me.id);
+      const myPays = state.payments.filter(p => p.userId === me.id);
+
+      document.getElementById('cust-kpi-orders').textContent = myOrders.length;
+      document.getElementById('cust-kpi-pays').textContent = myPays.length;
+
+      document.getElementById('cust-orders-list').innerHTML = myOrders.length ? myOrders.map(o => `
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-white">${esc(o.id)} · ${esc(o.service)}</div>
+            <div class="text-xs text-slate-400">${esc(o.title)} · ${esc(o.status)}</div>
+          </div>
+          <button onclick="openPaymentModal('${esc(o.id)}')" class="btn-3d-ghost px-3 py-1.5 rounded-lg text-xs">Upload Proof</button>
+        </div>
+      `).join('') : '<p class="text-slate-400">No orders yet.</p>';
+
+      document.getElementById('cust-payments-list').innerHTML = myPays.length ? myPays.map(p => `
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+          <div class="font-bold text-white">${esc(p.id)} (${esc(p.orderId)}) · ${esc(p.method)} Rs ${esc(p.amount)}</div>
+          <div class="text-xs text-slate-400">TX: ${esc(p.txId)} · ${esc(p.status)}</div>
+        </div>
+      `).join('') : '<p class="text-slate-400">No payment proofs yet.</p>';
+    }
+
+    function notifyOwnerPendingVerification() {
+      const me = state.users.find(u => u.id === state.sessionUserId);
+      if (!me) return;
+      openWhatsApp(`ACCOUNT VERIFICATION REQUEST\nName: ${me.name}\nID: ${me.id}\nPhone: ${me.phone}`);
+    }
+
+    function openOrderModal() { document.getElementById('order-modal').classList.remove('hidden'); }
+    function closeOrderModal() { document.getElementById('order-modal').classList.add('hidden'); }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const me = state.users.find(u => u.id === state.sessionUserId);
+      if (!me) return;
+      const id = uid('ORD');
+      const service = document.getElementById('order-service').value;
+      const title = document.getElementById('order-title').value.trim();
+      const desc = document.getElementById('order-desc').value.trim();
+      state.orders.unshift({ id, userId: me.id, customerName: me.name, phone: me.phone, service, title, desc, status: 'Pending', createdAt: nowStr() });
+      const msg = `NEW DESIGN ORDER\nOrder ID: ${id}\nCustomer: ${me.name}\nService: ${service}\nTitle: ${title}`;
+      addNotification('order', 'New Design Order', msg);
+      saveAll();
+      closeOrderModal();
+      renderCustomerDashboard();
+      openWhatsApp(msg);
+    }
+
+    function openPaymentModal(orderId) {
+      document.getElementById('pay-order-id').value = orderId;
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+    function closePaymentModal() { document.getElementById('payment-modal').classList.add('hidden'); }
+
+    async function handlePaymentSubmit(e) {
+      e.preventDefault();
+      const me = state.users.find(u => u.id === state.sessionUserId);
+      if (!me) return;
+      const orderId = document.getElementById('pay-order-id').value;
+      const method = document.getElementById('pay-method').value;
+      const amount = document.getElementById('pay-amount').value;
+      const txId = document.getElementById('pay-tx').value.trim();
+      const file = document.getElementById('pay-file').files[0];
+      if (!file) return;
+
+      const buf = await file.arrayBuffer();
+      const hashArr = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))];
+      const hash = hashArr.map(b => b.toString(16).padStart(2, '0')).join('');
+      const flags = [];
+      if (state.payments.some(p => p.hash === hash)) flags.push('DUPLICATE SCREENSHOT');
+      if (state.payments.some(p => p.txId === txId)) flags.push('DUPLICATE TX ID');
+
+      const id = uid('PAY');
+      state.payments.unshift({ id, orderId, userId: me.id, customerName: me.name, method, amount, txId, hash, flags, status: 'Pending Verification', createdAt: nowStr() });
+      const msg = `NEW PAYMENT PROOF\nPayment ID: ${id}\nOrder: ${orderId}\nMethod: ${method}\nAmount: Rs ${amount}\nTX: ${txId}`;
+      addNotification('payment', 'New Payment Proof', msg);
+      saveAll();
+      closePaymentModal();
+      renderCustomerDashboard();
+      openWhatsApp(msg);
+    }
+
+    // Admin Login (Exact requested credentials)
+    function toggleAdminPassVisibility() {
+      const inp = document.getElementById('admin-passcode-input');
+      const ico = document.getElementById('admin-eye-icon');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      ico.className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('admin-username-input').value.trim().toUpperCase();
+      const p = document.getElementById('admin-passcode-input').value.trim();
+      const err = document.getElementById('admin-login-error');
+      const validUser = (u === 'SKGRPHIC' || u === 'SKGRAPHIC');
+      const validPass = (p === ADMIN_PASSCODE);
+      if (validUser && validPass) {
+        err.classList.add('hidden');
+        state.adminAuthenticated = true;
+        saveAll();
+        navigate('admin-dashboard');
+        showToast('Owner Admin unlocked!');
+      } else {
+        err.classList.remove('hidden');
+        showToast('Invalid owner credentials.');
+      }
+    }
+
+    function logoutAdmin() {
+      state.adminAuthenticated = false;
+      saveAll();
+      navigate('home');
+      showToast('Admin locked.');
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById('adm-kpi-users').textContent = state.users.length;
+      document.getElementById('adm-kpi-orders').textContent = state.orders.length;
+      document.getElementById('adm-kpi-pays').textContent = state.payments.length;
+      document.getElementById('adm-kpi-notes').textContent = state.notifications.length;
+
+      document.getElementById('adm-users-list').innerHTML = state.users.length ? state.users.map(u => `
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+          <div><strong>${esc(u.name)}</strong> (${esc(u.id)}) · ${esc(u.phone)} · <span class="text-amber-300">${esc(u.status)}</span></div>
+          <button onclick="verifyUser('${esc(u.id)}')" class="btn-3d px-2.5 py-1 rounded-lg text-[11px]">Verify</button>
+        </div>
+      `).join('') : '<p class="text-slate-400">No customers.</p>';
+
+      document.getElementById('adm-orders-list').innerHTML = state.orders.length ? state.orders.map(o => `
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
+          <div class="font-bold text-white">${esc(o.id)} · ${esc(o.customerName)} · ${esc(o.service)}</div>
+          <select onchange="updateOrderStatus('${esc(o.id)}', this.value)" class="sk-input !py-1.5 !text-xs">
+            ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+          </select>
+        </div>
+      `).join('') : '<p class="text-slate-400">No orders.</p>';
+
+      document.getElementById('adm-payments-list').innerHTML = state.payments.length ? state.payments.map(p => `
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
+          <div class="font-bold text-white">${esc(p.id)} · ${esc(p.method)} Rs ${esc(p.amount)} · TX: ${esc(p.txId)}</div>
+          ${p.flags?.length ? `<div class="text-rose-300">${esc(p.flags.join(', '))}</div>` : ''}
+          <div class="flex gap-2">
+            <button onclick="decidePayment('${esc(p.id)}','Verified')" class="btn-3d-wa px-2.5 py-1 rounded-lg text-[11px]">Verify</button>
+            <button onclick="decidePayment('${esc(p.id)}','Rejected')" class="px-2.5 py-1 rounded-lg text-[11px] bg-rose-500/20 text-rose-200">Reject</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-slate-400">No payments.</p>';
+
+      document.getElementById('adm-notes-list').innerHTML = state.notifications.length ? state.notifications.map(n => `
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+          <div class="font-bold text-cyan-300">${esc(n.title)} <span class="text-slate-500 font-normal">· ${esc(n.createdAt)}</span></div>
+          <pre class="whitespace-pre-wrap text-[11px] text-slate-300 mt-1">${esc(n.body)}</pre>
+        </div>
+      `).join('') : '<p class="text-slate-400">No notifications.</p>';
+    }
+
+    function verifyUser(id) {
+      const u = state.users.find(x => x.id === id);
+      if (u) { u.status = 'Verified'; saveAll(); renderAdminDashboard(); showToast('Customer verified.'); }
+    }
+    function updateOrderStatus(id, status) {
+      const o = state.orders.find(x => x.id === id);
+      if (o) { o.status = status; saveAll(); showToast('Order updated: ' + status); }
+    }
+    function decidePayment(id, status) {
+      const p = state.payments.find(x => x.id === id);
+      if (p) { p.status = status; saveAll(); renderAdminDashboard(); showToast('Payment ' + status); }
+    }
+
+    function openPortfolioModal() { document.getElementById('portfolio-modal').classList.remove('hidden'); }
+    function closePortfolioModal() { document.getElementById('portfolio-modal').classList.add('hidden'); }
+    function handlePortfolioSubmit(e) {
+      e.preventDefault();
+      state.portfolio.unshift({
+        id: uid('PF'),
+        title: document.getElementById('pf-title').value.trim(),
+        category: document.getElementById('pf-cat').value,
+        url: document.getElementById('pf-url').value.trim()
+      });
+      saveAll();
+      closePortfolioModal();
+      renderPortfolio();
+      showToast('Portfolio item added.');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sk_graphic_backup.json';
+      a.click();
+    }
+
+    function clearAllPlatformData() {
+      if (!confirm('Clear all customers, orders, payments, notifications, cart, and session IDs? Portfolio & admin login stay intact.')) return;
+      state.users = [];
+      state.orders = [];
+      state.payments = [];
+      state.notifications = [];
+      state.sessionUserId = null;
+      STORAGE.set('cart', []);
+      ['users', 'orders', 'payments', 'notifications', 'sessionUserId', 'skg_cart'].forEach(k => localStorage.removeItem('skg_' + k));
+      saveAll();
+  
+
+    renderCart();
+      renderAdminDashboard();
+      syncAuthUI();
+      showToast('All customer, order, payment & ID data cleared.');
+    }
+
+    /* ===== 3D Entry Gate logic (Sign in / Sign up / Google / Skip + OTP) ===== */
+    let pendingGateAuth = null;
+
+    function switchGateTab(tab) {
+      const isIn = tab === 'signin';
+      document.getElementById('gate-otp-section')?.classList.add('hidden');
+      document.getElementById('gate-google-section')?.classList.add('hidden');
+      document.getElementById('gate-signin-form').classList.toggle('hidden', !isIn);
+      document.getElementById('gate-signup-form').classList.toggle('hidden', isIn);
+      document.getElementById('gate-subtitle').textContent = isIn
+        ? 'Fill the form to sign in to your account'
+        : 'Create your SK GRAPHIC account to continue';
+      document.getElementById('gate-tab-signin').className = isIn
+        ? 'text-2xl font-black text-white transition'
+        : 'text-lg font-bold text-emerald-200/45 hover:text-emerald-200/80 transition';
+      document.getElementById('gate-tab-signup').className = !isIn
+        ? 'text-2xl font-black text-white transition'
+        : 'text-lg font-bold text-emerald-200/45 hover:text-emerald-200/80 transition';
+    }
+
+    function openGateOTPStep(payload) {
+      pendingGateAuth = payload;
+      document.getElementById('gate-signin-form').classList.add('hidden');
+      document.getElementById('gate-signup-form').classList.add('hidden');
+      document.getElementById('gate-google-section')?.classList.add('hidden');
+      document.getElementById('gate-otp-section').classList.remove('hidden');
+      document.getElementById('gate-otp-input').value = '';
+      const err = document.getElementById('gate-otp-error');
+      err.classList.add('hidden');
+      document.getElementById('gate-subtitle').textContent = 'Enter the OTP received from owner on WhatsApp';
+      openWhatsApp(payload.waMsg);
+      showToast('WhatsApp opened! Now enter OTP.');
+    }
+
+
+    const GATE_GOOGLE_ACCOUNTS = [
+      { email: 'skgraphicofficial09@gmail.com', label: 'SK GRAPHIC Official', role: 'Google' },
+      { email: 'skgraphicofficialsupportteam09@gmail.com', label: 'SK GRAPHIC Support Team', role: 'Support Team' }
+    ];
+
+    function openGoogleChooser() {
+      document.getElementById('gate-signin-form').classList.add('hidden');
+      document.getElementById('gate-signup-form').classList.add('hidden');
+      document.getElementById('gate-otp-section').classList.add('hidden');
+      document.getElementById('gate-google-section').classList.remove('hidden');
+      document.getElementById('gate-subtitle').textContent = 'Choose an account to continue';
+    }
+
+    function chooseGateGoogle(idx) {
+      const acc = GATE_GOOGLE_ACCOUNTS[idx];
+      if (!acc) return;
+      const waMsg = `GOOGLE LOGIN OTP REQUEST\nAccount: ${acc.email}\nType: ${acc.role}\nDate: ${nowStr()}`;
+      addNotification('recovery', 'Google Login OTP Request', waMsg);
+      openGateOTPStep({ mode: 'google', email: acc.email, name: acc.label, waMsg });
+    }
+
+    function resendGateOTP() {
+      if (!pendingGateAuth) return;
+      openWhatsApp(pendingGateAuth.waMsg);
+    }
+
+    function cancelGateOTP() {
+      const mode = pendingGateAuth?.mode || 'signin';
+      pendingGateAuth = null;
+      if (mode === 'google') { openGoogleChooser(); return; }
+      switchGateTab(mode);
+    }
+
+    function confirmGateOTP() {
+      const code = document.getElementById('gate-otp-input').value.trim();
+      const err = document.getElementById('gate-otp-error');
+      if (!RECOVERY_OTP_CODES.includes(code)) {
+        err.textContent = 'Invalid OTP. Please enter a valid OTP from Sarfaraz Khan.';
+        err.classList.remove('hidden');
+        showToast('Invalid OTP.');
+        return;
+      }
+      err.classList.add('hidden');
+      if (!pendingGateAuth) {
+        enterPlatform3D('home');
+        return;
+      }
+      if (pendingGateAuth.mode === 'signup') {
+        const { name, phone, pwd } = pendingGateAuth;
+        const id = uid('SKC');
+        const createdAt = nowStr();
+        state.users.push({ id, name, father: '', phone, wa: phone, email: '', pwd: btoa(pwd), status: 'Verified', createdAt });
+        state.sessionUserId = id;
+        addNotification('registration', 'New Customer Verified via OTP', `Name: ${name}\nPhone: ${phone}\nID: ${id}\nDate: ${createdAt}`);
+        saveAll();
+        showToast('OTP Verified! Welcome, ' + name);
+      } else if (pendingGateAuth.mode === 'google') {
+        const { email, name } = pendingGateAuth;
+        let gUser = state.users.find(u => u.email === email);
+        if (!gUser) {
+          gUser = { id: uid('SKC'), name, father: '', phone: '', wa: '', email, pwd: btoa('g-' + Math.random().toString(36).slice(2)), status: 'Verified', createdAt: nowStr() };
+          state.users.push(gUser);
+          addNotification('registration', 'Google Account Verified via OTP', `Account: ${email}\nID: ${gUser.id}\nDate: ${gUser.createdAt}`);
+        }
+        state.sessionUserId = gUser.id;
+        saveAll();
+        showToast('OTP Verified! Welcome, ' + name);
+      } else if (pendingGateAuth.mode === 'signin') {
+        state.sessionUserId = pendingGateAuth.userId;
+        saveAll();
+        showToast('OTP Verified! Welcome back, ' + pendingGateAuth.name);
+      }
+      pendingGateAuth = null;
+      enterPlatform3D('home');
+    }
+
+    function enterPlatform3D(targetView) {
+      const gate = document.getElementById('sk-3d-auth-gate');
+      if (gate) gate.classList.add('auth-exit');
+      document.body.classList.add('sk-app-revealed');
+      setTimeout(() => {
+        if (gate) gate.style.display = 'none';
+        if (targetView) navigate(targetView);
+      }, 620);
+    }
+
+    function handleGateSignIn(e) {
+      e.preventDefault();
+      const id = document.getElementById('gate-in-id').value.trim();
+      const pwd = document.getElementById('gate-in-pwd').value.trim();
+      const err = document.getElementById('gate-in-error');
+      const uUp = id.toUpperCase();
+
+      // Owner Admin direct access
+      if ((uUp === 'SKGRPHIC' || uUp === 'SKGRAPHIC') && pwd === ADMIN_PASSCODE) {
+        state.adminAuthenticated = true;
+        saveAll();
+        err.classList.add('hidden');
+        showToast('Owner Admin unlocked!');
+        enterPlatform3D('admin-dashboard');
+        return;
+      }
+
+      const user = state.users.find(u => (u.phone === id || (u.email && u.email === id)) && u.pwd === btoa(pwd));
+      if (!user) {
+        err.textContent = 'Invalid credentials. New here? Switch to Sign up.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      const waMsg = `LOGIN OTP REQUEST\nName: ${user.name}\nPhone: ${user.phone}\nID: ${user.id}\nDate: ${nowStr()}`;
+      addNotification('recovery', 'Login OTP Request', waMsg);
+      openGateOTPStep({ mode: 'signin', userId: user.id, name: user.name, waMsg });
+    }
+
+    function handleGateSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('gate-up-name').value.trim();
+      const phone = document.getElementById('gate-up-phone').value.trim();
+      const pwd = document.getElementById('gate-up-pwd').value;
+      const waMsg = `SIGN UP OTP REQUEST\nName: ${name}\nPhone: ${phone}\nDate: ${nowStr()}`;
+      addNotification('registration', 'Sign Up OTP Request', waMsg);
+      openGateOTPStep({ mode: 'signup', name, phone, pwd, waMsg });
+    }
+
+    function toggleAIChat(force) {
+      const w = document.getElementById('ai-chat-widget');
+      const open = force !== undefined ? force : w.classList.contains('hidden');
+      w.classList.toggle('hidden', !open);
+      const box = document.getElementById('ai-chat-messages');
+      if (open && !box.children.length) {
+        box.innerHTML = `<div class="p-2.5 rounded-xl bg-white/10 text-slate-200">Assalam o Alaikum! Ask about SK GRAPHIC services, JazzCash/Easypaisa, or WhatsApp (+923458171138).</div>`;
+      }
+    }
+
+    function handleAIChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('ai-chat-input');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML += `<div class="p-2.5 rounded-xl bg-indigo-500/30 text-white ml-auto max-w-[85%]">${esc(q)}</div>`;
+      let reply = 'For custom quotations, contact Sarfaraz Khan on WhatsApp: https://wa.me/923458171138';
+      const ql = q.toLowerCase();
+      if (ql.includes('label')) reply = 'SK GRAPHIC does not offer Label Designing.';
+      else if (ql.includes('pay') || ql.includes('jazz') || ql.includes('easy')) reply = 'JazzCash: 03138171138 (Barkat Ali) · Easypaisa: 03111362358 (Arsllah).';
+      box.innerHTML += `<div class="p-2.5 rounded-xl bg-white/10 text-slate-200 max-w-[85%]">${esc(reply)}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+
+    const SK_CART_KEY = 'skg_cart';
+    function getCart() { return STORAGE.get('cart', []); }
+    function renderCart() {
+      const cart = getCart();
+      const badge = document.getElementById('sk-cart-count');
+      const list = document.getElementById('sk-cart-items');
+      if (!badge || !list) return;
+      badge.textContent = `${cart.length} ${cart.length === 1 ? 'item' : 'items'}`;
+      list.innerHTML = cart.length
+        ? cart.map((item, idx) => `
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/10">
+              <span class="truncate">${esc(item.service)}</span>
+              <button type="button" onclick="removeCartItem(${idx})" class="text-rose-300 hover:text-white ml-2"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          `).join('')
+        : '<div class="text-slate-500">Cart is empty.</div>';
+    }
+    function addServiceToCart() {
+      const sel = document.getElementById('sk-cart-service');
+      if (!sel) return;
+      const cart = getCart();
+      cart.push({ id: uid('CRT'), service: sel.value, addedAt: nowStr() });
+      STORAGE.set('cart', cart);
+      renderCart();
+      showToast(sel.value + ' added to cart.');
+    }
+    function removeCartItem(idx) {
+      const cart = getCart();
+      cart.splice(idx, 1);
+      STORAGE.set('cart', cart);
+      renderCart();
+    }
+
+    async function runAIPaymentAutoVerify() {
+      const method = document.getElementById('sk-autoverify-method')?.value || 'JazzCash';
+      const txId = (document.getElementById('sk-autoverify-tx')?.value || '').trim();
+      const file = document.getElementById('sk-autoverify-file')?.files?.[0];
+      const out = document.getElementById('sk-autoverify-result');
+      if (!out) return;
+
+      if (!txId || txId.length < 4) {
+        out.className = 'mt-2.5 text-xs text-rose-300 font-semibold';
+        out.textContent = 'AI Agent: Please enter a valid Transaction ID.';
+        return;
+      }
+
+      let hash = '';
+      if (file) {
+        const buf = await file.arrayBuffer();
+        const arr = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))];
+        hash = arr.map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      const dupTx = state.payments.some(p => p.txId === txId);
+      const dupImg = hash && state.payments.some(p => p.hash === hash);
+      const flags = [];
+      if (dupTx) flags.push('Duplicate TX ID');
+      if (dupImg) flags.push('Duplicate Screenshot');
+
+      const pid = uid('AIV');
+      state.payments.unshift({
+        id: pid,
+        orderId: getCart()[0]?.id || 'DIRECT',
+        userId: state.sessionUserId || 'GUEST',
+        customerName: state.users.find(u => u.id === state.sessionUserId)?.name || 'Guest',
+        method,
+        amount: 'Pending Quote',
+        txId,
+        hash,
+        flags,
+        status: flags.length ? 'Flagged for Review' : 'AI Pre-Verified',
+        createdAt: nowStr()
+      });
+      addNotification('payment', 'AI Auto-Verify Check', `ID: ${pid}\nMethod: ${method}\nTX: ${txId}\nFlags: ${flags.join(', ') || 'None'}`);
+      saveAll();
+
+      if (flags.length) {
+        out.className = 'mt-2.5 text-xs text-amber-300 font-semibold';
+        out.textContent = `AI Agent Flagged (${flags.join(', ')}). Owner review required.`;
+      } else {
+        out.className = 'mt-2.5 text-xs text-emerald-300 font-semibold';
+        out.textContent = `AI Agent Pre-Verified (${method} · ${txId}). Final confirmation by Sarfaraz Khan.`;
+      }
+      showToast('AI Auto-Verify completed.');
+    }
+
+    function handleQuickBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('sk-book-name').value.trim();
+      const phone = document.getElementById('sk-book-phone').value.trim();
+      const date = document.getElementById('sk-book-date').value;
+      const cartServices = getCart().map(c => c.service).join(', ') || 'General Consultation';
+      const bid = uid('BKG');
+      const msg = `NEW BOOKING REQUEST\nBooking ID: ${bid}\nName: ${name}\nPhone: ${phone}\nDate: ${date}\nCart: ${cartServices}`;
+      addNotification('order', 'New Booking Request', msg);
+      saveAll();
+      const st = document.getElementById('sk-book-status');
+      if (st) st.textContent = `Booked (${bid}) for ${date}. Opening WhatsApp...`;
+      openWhatsApp(msg);
+    }
+
+    renderCart();
+    renderServices();
+    renderPortfolio();
+    syncAuthUI();
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loader-screen').classList.add('hidden-loader'), 450);
+    });
+  </script>
+</body>
+</html>
